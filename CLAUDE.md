@@ -25,11 +25,15 @@ This repository is currently in its initial setup phase.
 
 ### Technology Stack
 <!-- List the main technologies, frameworks, and tools used -->
-- **Language(s)**: TBD
-- **Framework(s)**: TBD
-- **Build Tool**: TBD
-- **Testing**: TBD
-- **CI/CD**: TBD
+- **Language(s)**: Python (50.0%)
+- **Framework(s)**: None currently
+- **Build Tool**: None currently
+- **Testing**: None currently (recommended to add)
+- **CI/CD**: None currently
+
+### Repository Analysis Tools
+- **repo_analyzer.py**: Automated repository analysis tool using subagent architecture
+- **repo_analysis_schema.json**: JSON schema for structured repository analysis
 
 ### Key Dependencies
 <!-- List critical dependencies and their purposes -->
@@ -41,9 +45,18 @@ TBD
 
 ```
 Gyposiitory/
-├── .git/                 # Git repository data
-└── CLAUDE.md            # This file - AI assistant guide
+├── .git/                          # Git repository data
+├── CLAUDE.md                      # This file - AI assistant guide
+├── repo_analyzer.py               # Repository analysis tool (Python)
+├── repo_analysis_schema.json     # JSON schema for repository analysis
+└── repository_analysis.json      # Latest repository analysis results
 ```
+
+### Current Repository Statistics
+- **Total Files**: 3 (excluding .git)
+- **Total Directories**: 0
+- **Languages**: Python (50%), Markdown (documentation)
+- **Branch**: claude/write-claude-md-01EqKewLuD47DfCQcJwNN61J
 
 ### Directory Purposes
 
@@ -61,7 +74,8 @@ As the project grows, document each major directory here:
 
 ### Prerequisites
 <!-- List required software and versions -->
-- TBD
+- Python 3.6+ (for repository analyzer tool)
+- Git
 
 ### Initial Setup
 
@@ -344,11 +358,74 @@ TBD
 
 ---
 
+## Repository Analyzer Tool
+
+### Overview
+
+The `repo_analyzer.py` script provides automated analysis of this repository using a subagent architecture. It analyzes:
+
+- Repository structure and file organization
+- Technology stack and programming languages
+- Dependencies and package management
+- Code patterns and architectural style
+- Entry points and configuration
+- Testing setup and coverage
+- Documentation completeness
+- Git repository information
+- Security considerations
+- Actionable recommendations
+
+### Running the Analyzer
+
+```bash
+# Analyze current directory
+python3 repo_analyzer.py .
+
+# Analyze specific directory
+python3 repo_analyzer.py /path/to/repo
+```
+
+### Output
+
+The analyzer generates:
+- `repository_analysis.json`: Complete structured analysis following the schema defined in `repo_analysis_schema.json`
+- Console summary with key metrics
+
+### Subagent Architecture
+
+The analyzer uses 11 specialized subagents:
+1. **Metadata Analyzer**: Basic repository information
+2. **Structure Analyzer**: Directory and file organization
+3. **Technology Stack Analyzer**: Language and framework detection
+4. **Dependencies Analyzer**: Package management and dependencies
+5. **Code Patterns Analyzer**: Architecture and design patterns
+6. **Entry Points Analyzer**: Application entry points
+7. **Configuration Analyzer**: Config files and settings
+8. **Testing Analyzer**: Test setup and coverage
+9. **Documentation Analyzer**: Documentation completeness
+10. **Git Info Analyzer**: Repository history and branches
+11. **Security Analyzer**: Security considerations
+12. **Recommendations Generator**: Actionable improvements
+
+### Latest Analysis Results
+
+Based on the most recent analysis:
+- No README.md file (high priority recommendation)
+- No test coverage (high priority recommendation)
+- No .gitignore file (medium priority recommendation)
+- No dependency management file (medium priority recommendation)
+
+---
+
 ## Changelog
 
 ### Updates to This Document
 
 - **2025-12-03**: Initial CLAUDE.md created as template for AI assistant guidance
+- **2025-12-03**: Added repository analyzer tool with subagent architecture
+- **2025-12-03**: Updated Technology Stack section with Python and analyzer tools
+- **2025-12-03**: Updated Repository Structure with current files and statistics
+- **2025-12-03**: Added Repository Analyzer Tool section with usage documentation
 
 ---
 
