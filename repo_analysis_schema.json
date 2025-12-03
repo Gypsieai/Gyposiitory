@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Repository Analysis Schema",
+  "description": "Structured schema for comprehensive repository analysis by AI subagents",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "repository_name": {"type": "string"},
+        "analysis_date": {"type": "string", "format": "date-time"},
+        "analyzer_version": {"type": "string"},
+        "repository_path": {"type": "string"}
+      },
+      "required": ["repository_name", "analysis_date", "repository_path"]
+    },
+    "structure": {
+      "type": "object",
+      "properties": {
+        "root_directories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "path": {"type": "string"},
+              "purpose": {"type": "string"},
+              "file_count": {"type": "integer"},
+              "subdirectories": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "file_types": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "count": {"type": "integer"},
+              "paths": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "total_files": {"type": "integer"},
+        "total_directories": {"type": "integer"}
+      }
+    },
+    "technology_stack": {
+      "type": "object",
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "percentage": {"type": "number"},
+              "files": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "frameworks": {"type": "array", "items": {"type": "string"}},
+        "build_tools": {"type": "array", "items": {"type": "string"}},
+        "package_managers": {"type": "array", "items": {"type": "string"}},
+        "testing_frameworks": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "package_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file": {"type": "string"},
+              "type": {"type": "string"},
+              "dependencies_count": {"type": "integer"}
+            }
+          }
+        },
+        "main_dependencies": {"type": "array", "items": {"type": "string"}},
+        "dev_dependencies": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "code_patterns": {
+      "type": "object",
+      "properties": {
+        "architecture_style": {"type": "string"},
+        "design_patterns": {"type": "array", "items": {"type": "string"}},
+        "naming_conventions": {
+          "type": "object",
+          "properties": {
+            "files": {"type": "string"},
+            "functions": {"type": "string"},
+            "classes": {"type": "string"},
+            "variables": {"type": "string"}
+          }
+        },
+        "code_organization": {"type": "string"}
+      }
+    },
+    "entry_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {"type": "string"},
+          "type": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "config_files": {"type": "array", "items": {"type": "string"}},
+        "environment_variables": {"type": "array", "items": {"type": "string"}},
+        "build_config": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "testing": {
+      "type": "object",
+      "properties": {
+        "test_directories": {"type": "array", "items": {"type": "string"}},
+        "test_files_count": {"type": "integer"},
+        "testing_frameworks": {"type": "array", "items": {"type": "string"}},
+        "coverage_config": {"type": "string"}
+      }
+    },
+    "documentation": {
+      "type": "object",
+      "properties": {
+        "readme_exists": {"type": "boolean"},
+        "readme_path": {"type": "string"},
+        "documentation_directories": {"type": "array", "items": {"type": "string"}},
+        "inline_documentation_style": {"type": "string"},
+        "api_documentation": {"type": "boolean"}
+      }
+    },
+    "git_info": {
+      "type": "object",
+      "properties": {
+        "branch_count": {"type": "integer"},
+        "current_branch": {"type": "string"},
+        "recent_commits": {"type": "array", "items": {"type": "string"}},
+        "contributors": {"type": "integer"},
+        "gitignore_exists": {"type": "boolean"}
+      }
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "security_files": {"type": "array", "items": {"type": "string"}},
+        "potential_vulnerabilities": {"type": "array", "items": {"type": "string"}},
+        "secrets_detected": {"type": "boolean"}
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {"type": "string"},
+          "priority": {"type": "string", "enum": ["high", "medium", "low"]},
+          "recommendation": {"type": "string"},
+          "rationale": {"type": "string"}
+        }
+      }
+    }
+  },
+  "required": ["metadata", "structure"]
+}
