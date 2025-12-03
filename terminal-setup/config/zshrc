@@ -1,0 +1,189 @@
+#!/usr/bin/env zsh
+
+###############################################################################
+# Gyposiitory Terminal Environment - Zsh Configuration
+#
+# This file is sourced by ~/.zshrc and provides a comprehensive development
+# environment setup including aliases, functions, and environment variables.
+###############################################################################
+
+# Get the directory where this config file is located
+TERMINAL_CONFIG_DIR="${0:A:h}"
+
+###############################################################################
+# Environment Variables
+###############################################################################
+
+# Source environment variables if available
+if [ -f "${TERMINAL_CONFIG_DIR}/env.sh" ]; then
+    source "${TERMINAL_CONFIG_DIR}/env.sh"
+fi
+
+###############################################################################
+# Path Configuration
+###############################################################################
+
+# Add local bin directories to PATH if they exist
+[ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
+[ -d "$HOME/bin" ] && export PATH="$HOME/bin:$PATH"
+
+# Add project-specific bin directories
+[ -d "$HOME/Gyposiitory/bin" ] && export PATH="$HOME/Gyposiitory/bin:$PATH"
+
+###############################################################################
+# Zsh Options
+###############################################################################
+
+# History configuration
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=20000
+
+# Share history between sessions
+setopt SHARE_HISTORY
+setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY
+
+# Don't record duplicates
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_FIND_NO_DUPS
+
+# Don't record commands starting with space
+setopt HIST_IGNORE_SPACE
+
+# Remove superfluous blanks
+setopt HIST_REDUCE_BLANKS
+
+# Correct commands
+setopt CORRECT
+
+# Enable extended globbing
+setopt EXTENDED_GLOB
+
+# Case-insensitive globbing
+setopt NO_CASE_GLOB
+
+# Auto CD when typing directory name
+setopt AUTO_CD
+
+# Better completion
+setopt COMPLETE_IN_WORD
+setopt ALWAYS_TO_END
+
+###############################################################################
+# Prompt Customization
+###############################################################################
+
+# Enable prompt substitution
+setopt PROMPT_SUBST
+
+# Load version control info
+autoload -Uz vcs_info
+precmd() { vcs_info }
+
+# Format the vcs_info_msg_0_ variable
+zstyle ':vcs_info:git:*' formats ' (%b)'
+
+# Set up the prompt with git branch
+PROMPT='%F{green}%n@%m%f:%F{blue}%~%f%F{yellow}${vcs_info_msg_0_}%f%# '
+
+###############################################################################
+# Completion System
+###############################################################################
+
+# Initialize completion system
+autoload -Uz compinit
+compinit
+
+# Case-insensitive completion
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# Colored completion (different colors for files, dirs, etc)
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
+# Better completion menu
+zstyle ':completion:*' menu select
+
+# Partial completion suggestions
+zstyle ':completion:*' list-suffixes
+zstyle ':completion:*' expand prefix suffix
+
+###############################################################################
+# Source Aliases
+###############################################################################
+
+if [ -f "${TERMINAL_CONFIG_DIR}/aliases.sh" ]; then
+    source "${TERMINAL_CONFIG_DIR}/aliases.sh"
+fi
+
+###############################################################################
+# Source Functions
+###############################################################################
+
+if [ -f "${TERMINAL_CONFIG_DIR}/functions.sh" ]; then
+    source "${TERMINAL_CONFIG_DIR}/functions.sh"
+fi
+
+###############################################################################
+# Key Bindings
+###############################################################################
+
+# Use emacs key bindings
+bindkey -e
+
+# History search with arrow keys
+autoload -U up-line-or-beginning-search
+autoload -U down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey "^[[A" up-line-or-beginning-search
+bindkey "^[[B" down-line-or-beginning-search
+
+###############################################################################
+# Less Configuration
+###############################################################################
+
+# Less colors
+export LESS_TERMCAP_mb=$'\e[1;32m'      # begin bold
+export LESS_TERMCAP_md=$'\e[1;32m'      # begin blink
+export LESS_TERMCAP_me=$'\e[0m'         # reset bold/blink
+export LESS_TERMCAP_so=$'\e[01;44;33m'  # begin reverse video
+export LESS_TERMCAP_se=$'\e[0m'         # reset reverse video
+export LESS_TERMCAP_us=$'\e[1;4;31m'    # begin underline
+export LESS_TERMCAP_ue=$'\e[0m'         # reset underline
+
+###############################################################################
+# Development Tool Integrations
+###############################################################################
+
+# Node Version Manager (nvm)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+# Python virtual environment
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+
+# Go configuration
+if command -v go &> /dev/null; then
+    export GOPATH="$HOME/go"
+    export PATH="$PATH:$GOPATH/bin"
+fi
+
+# Rust configuration
+[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+
+###############################################################################
+# Welcome Message
+###############################################################################
+
+# Display a welcome message (only for interactive shells)
+if [[ -o interactive ]]; then
+    # Only show on first shell opening (not every subshell)
+    if [ -z "$TERMINAL_SETUP_LOADED" ]; then
+        export TERMINAL_SETUP_LOADED=1
+        echo "Gyposiitory development environment loaded"
+        echo "Type 'dev-info' for available commands and aliases"
+    fi
+fi

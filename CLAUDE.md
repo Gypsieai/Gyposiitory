@@ -42,26 +42,34 @@ TBD
 ```
 Gyposiitory/
 ├── .git/                 # Git repository data
+├── terminal-setup/       # Terminal environment configuration
+│   ├── config/          # Shell configuration files
+│   ├── scripts/         # Setup and utility scripts
+│   ├── setup.sh         # Main setup script
+│   └── README.md        # Terminal setup documentation
 └── CLAUDE.md            # This file - AI assistant guide
 ```
 
 ### Directory Purposes
 
-As the project grows, document each major directory here:
-
-- **`/src`** - Source code
-- **`/tests`** - Test files
-- **`/docs`** - Documentation
-- **`/config`** - Configuration files
-- **`/scripts`** - Build and utility scripts
+- **`/terminal-setup`** - Terminal environment setup scripts and configurations
+  - See [terminal-setup/README.md](terminal-setup/README.md) for details
+- **`/src`** - Source code (to be added)
+- **`/tests`** - Test files (to be added)
+- **`/docs`** - Documentation (to be added)
+- **`/config`** - Configuration files (to be added)
+- **`/scripts`** - Build and utility scripts (to be added)
 
 ---
 
 ## Development Environment
 
 ### Prerequisites
-<!-- List required software and versions -->
-- TBD
+
+- **Shell**: Bash 4.0+ or Zsh 5.0+
+- **Git**: Latest version recommended
+- **Curl/Wget**: For downloading tools
+- **Sudo Access**: For optional tool installation
 
 ### Initial Setup
 
@@ -70,16 +78,52 @@ As the project grows, document each major directory here:
 git clone <repository-url>
 cd Gyposiitory
 
-# Install dependencies
-# TBD
+# Setup terminal environment (recommended first step)
+cd terminal-setup
+./setup.sh
 
-# Setup environment
-# TBD
+# Activate the configuration
+source ~/.bashrc  # or source ~/.zshrc for Zsh users
+
+# Optional: Install development tools
+./setup.sh --full
+
+# Return to project root
+cd ..
 ```
 
+### Terminal Environment Setup
+
+The repository includes a comprehensive terminal environment configuration system. This setup provides:
+
+- **Enhanced Shell**: Customized Bash/Zsh with Git-aware prompts
+- **Useful Aliases**: Shortcuts for common Git, Docker, and development tasks
+- **Helper Functions**: Utilities like `mkcd`, `extract`, `killport`, etc.
+- **Git Configuration**: Optimized settings and aliases
+- **Development Tools**: Optional installation of modern CLI tools
+
+**Quick Start:**
+```bash
+cd terminal-setup
+./setup.sh              # Basic configuration
+./setup.sh --full       # Full setup with tools
+```
+
+**Learn More:**
+- Full documentation: [terminal-setup/README.md](terminal-setup/README.md)
+- Type `dev-info` after setup to see available commands
+
 ### Environment Variables
-<!-- Document required environment variables -->
-TBD
+
+The terminal setup configures several environment variables in `terminal-setup/config/env.sh`:
+
+- `GYPOSIITORY_ROOT` - Project root directory
+- `DEV_ENV` - Development environment (development/staging/production)
+- `EDITOR` - Default text editor (vim)
+- Language-specific variables (NODE_ENV, PYTHONUNBUFFERED, etc.)
+
+**Custom Variables:**
+Add your custom environment variables to `terminal-setup/config/env.sh`
 
 ---
 
@@ -275,6 +319,29 @@ When exploring the codebase:
 
 ## Common Tasks
 
+### Setting Up Terminal Environment
+
+**For New Team Members:**
+
+1. Clone the repository and navigate to terminal-setup
+2. Run the setup script: `./setup.sh`
+3. Reload your shell: `source ~/.bashrc` or restart terminal
+4. Type `dev-info` to see available commands
+
+**For Full Development Setup:**
+
+1. Run full setup: `./setup.sh --full`
+2. This installs modern CLI tools (ripgrep, fd, bat, etc.)
+3. Configures Git with optimized settings
+4. Sets up development environment variables
+
+**Customizing Your Environment:**
+
+1. Edit `terminal-setup/config/aliases.sh` for custom aliases
+2. Edit `terminal-setup/config/functions.sh` for custom functions
+3. Edit `terminal-setup/config/env.sh` for environment variables
+4. Reload shell to apply changes
+
 ### Adding a New Feature
 
 1. Create a feature branch
@@ -349,6 +416,7 @@ TBD
 ### Updates to This Document
 
 - **2025-12-03**: Initial CLAUDE.md created as template for AI assistant guidance
+- **2025-12-03**: Added comprehensive terminal environment setup system with shell configurations, aliases, functions, and development tools installation scripts
 
 ---
 
