@@ -20,20 +20,31 @@ This document serves as a comprehensive guide for AI assistants working with thi
 ## Project Overview
 
 ### Purpose
-<!-- Describe the main purpose and goals of this project -->
-This repository is currently in its initial setup phase.
+Gyposiitory is an AI-Powered Business Automation Platform featuring three integrated systems:
+
+1. **Gypsie AI Chatbot** - Customizable AI chatbots for small businesses
+2. **Invoice & Payment Follow-Up Automation** - Intelligent freelancer payment tracking and reminders
+3. **Autonomous Contract Negotiation Agent** - AI-powered contract analysis and negotiation assistance
+
+The platform helps small businesses and freelancers automate repetitive tasks, improve cash flow, and make better decisions using AI.
 
 ### Technology Stack
-<!-- List the main technologies, frameworks, and tools used -->
-- **Language(s)**: TBD
-- **Framework(s)**: TBD
-- **Build Tool**: TBD
-- **Testing**: TBD
-- **CI/CD**: TBD
+- **Language**: Python 3.11+
+- **Web Framework**: FastAPI (async REST API)
+- **AI/ML**: OpenAI GPT-4, Anthropic Claude
+- **Database**: SQLAlchemy ORM (SQLite for dev, PostgreSQL for production)
+- **Task Queue**: Celery + Redis (for scheduled tasks)
+- **Email**: SendGrid / SMTP
+- **Testing**: pytest, pytest-asyncio
+- **Code Quality**: black, flake8, mypy
 
 ### Key Dependencies
-<!-- List critical dependencies and their purposes -->
-TBD
+- **fastapi** - High-performance async web framework
+- **openai** - OpenAI API client for GPT models
+- **anthropic** - Anthropic API client for Claude models
+- **sqlalchemy** - SQL ORM and database toolkit
+- **celery** - Distributed task queue for background jobs
+- **pydantic** - Data validation and settings management
 
 ---
 
@@ -41,45 +52,81 @@ TBD
 
 ```
 Gyposiitory/
-├── .git/                 # Git repository data
-└── CLAUDE.md            # This file - AI assistant guide
+├── src/
+│   ├── gypsie_chatbot/         # Gypsie AI Chatbot system
+│   ├── invoice_automation/     # Invoice tracking & payment automation
+│   ├── contract_negotiation/   # Contract analysis & negotiation agent
+│   ├── core/                   # Core utilities (config, database, AI provider)
+│   └── api/                    # FastAPI application and routes
+├── scripts/                    # Utility scripts (init_db.py, etc.)
+├── docs/                       # Documentation (API_GUIDE.md, QUICK_START.md)
+├── examples/                   # Usage examples
+├── tests/                      # Test files
+├── logs/                       # Application logs
+├── config/                     # Configuration files
+├── main.py                     # Application entry point
+├── requirements.txt            # Python dependencies
+├── .env.example               # Environment variables template
+└── CLAUDE.md                  # This file - AI assistant guide
 ```
 
 ### Directory Purposes
 
-As the project grows, document each major directory here:
-
-- **`/src`** - Source code
-- **`/tests`** - Test files
-- **`/docs`** - Documentation
-- **`/config`** - Configuration files
-- **`/scripts`** - Build and utility scripts
+- **`src/gypsie_chatbot/`** - Custom AI chatbot system with multi-tenant support
+- **`src/invoice_automation/`** - Invoice tracking, payment reminders, cash flow analytics
+- **`src/contract_negotiation/`** - Contract analysis, risk assessment, negotiation AI
+- **`src/core/`** - Shared utilities: config management, database models, AI provider abstraction
+- **`src/api/`** - FastAPI application, routes for all three systems
+- **`scripts/`** - Database initialization and utility scripts
+- **`docs/`** - User guides and API documentation
+- **`examples/`** - Python scripts demonstrating usage of each system
+- **`tests/`** - Unit and integration tests (to be added)
 
 ---
 
 ## Development Environment
 
 ### Prerequisites
-<!-- List required software and versions -->
-- TBD
+- Python 3.11 or higher
+- pip (Python package manager)
+- OpenAI API key OR Anthropic API key
+- SQLite (included with Python) or PostgreSQL (for production)
+- Redis (optional, for background task queue)
 
 ### Initial Setup
 
 ```bash
-# Clone the repository
-git clone <repository-url>
+# Navigate to repository
 cd Gyposiitory
 
-# Install dependencies
-# TBD
+# Create and activate virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-# Setup environment
-# TBD
+# Install dependencies
+pip install -r requirements.txt
+
+# Copy environment template
+cp .env.example .env
+
+# Edit .env and add your API keys
+# Required: OPENAI_API_KEY or ANTHROPIC_API_KEY, SECRET_KEY, JWT_SECRET_KEY
+
+# Initialize database
+python scripts/init_db.py
+
+# Run the application
+python main.py
 ```
 
 ### Environment Variables
-<!-- Document required environment variables -->
-TBD
+See `.env.example` for all available configuration options. Required variables:
+
+- **OPENAI_API_KEY** or **ANTHROPIC_API_KEY** - AI provider credentials
+- **SECRET_KEY** - Application secret (min 32 characters)
+- **JWT_SECRET_KEY** - JWT token secret (min 32 characters)
+- **DATABASE_URL** - Database connection string (default: SQLite)
+- **SMTP settings** or **SENDGRID_API_KEY** - For sending payment reminders
 
 ---
 
